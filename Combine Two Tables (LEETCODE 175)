@@ -1,0 +1,42 @@
+-- Create Person Table
+CREATE TABLE Person (
+    personId INT PRIMARY KEY,
+    lastName VARCHAR(50),
+    firstName VARCHAR(50)
+);
+
+-- Create Address Table
+CREATE TABLE Address (
+    addressId INT PRIMARY KEY,
+    personId INT,
+    city VARCHAR(100),
+    state VARCHAR(100)
+);
+
+-- Insert Data into Person Table
+INSERT INTO Person (personId, lastName, firstName)
+VALUES
+(1, 'Wang', 'Allen'),
+(2, 'Alice', 'Bob');
+
+-- Insert Data into Address Table
+INSERT INTO Address (addressId, personId, city, state)
+VALUES
+(1, 2, 'New York City', 'New York'),
+(2, 3, 'Leetcode', 'California');
+
+-- Display Person Table
+SELECT * FROM Person;
+
+-- Display Address Table
+SELECT * FROM Address;
+
+-- Combine Two Tables Using LEFT JOIN
+SELECT
+    p.firstName,
+    p.lastName,
+    a.city,
+    a.state
+FROM Person AS p
+LEFT JOIN Address AS a
+ON p.personId = a.personId;
